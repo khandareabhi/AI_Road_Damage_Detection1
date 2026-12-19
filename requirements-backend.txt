@@ -1,6 +1,7 @@
 
 Flask
 flask-cors
+Flask-Login
 python-dotenv
 pymongo
 ultralytics
