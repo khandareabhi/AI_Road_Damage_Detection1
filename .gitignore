@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+uploads/*
+static/predictions/*
+!uploads/.gitkeep
+!static/predictions/.gitkeep

@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadGuard AI - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="auth-card">
+
+            <h1>RoadGuard AI</h1>
+            <p class="subtitle">
+                {% if login_type == "admin" %}
+                    Administrator Login
+                {% else %}
+                    User Login
+                {% endif %}
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="message {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST">
+
+                <div class="form-group">
+                    <label>Username</label>
+                    <input
+                        type="text"
+                        name="username"
+                        placeholder="Enter username"
+                        required
+                        autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Enter password"
+                        required
+                        autocomplete="current-password">
+                </div>
+
+                <button type="submit">
+                    {% if login_type == "admin" %}
+                        Admin Login
+                    {% else %}
+                        User Login
+                    {% endif %}
+                </button>
+
+            </form>
+
+            {% if login_type == "user" %}
+                <p class="auth-link">
+                    Don't have an account?
+                    <a href="{{ url_for('register') }}">Register here</a>
+                </p>
+
+                <p class="auth-link">
+                    Are you an administrator?
+                    <a href="{{ url_for('admin_login') }}">Admin Login</a>
+                </p>
+            {% else %}
+                <p class="auth-link">
+                    <a href="{{ url_for('user_login') }}">User Login</a>
+                </p>
+            {% endif %}
+
+        </div>
+    </div>
+
+</body>
+</html>

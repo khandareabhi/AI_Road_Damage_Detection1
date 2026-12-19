@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics | RoadGuard AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/reports.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="page-container">
+
+    <header class="topbar">
+        <div>
+            <h1>RoadGuard AI</h1>
+            <p>Road Damage Detection System</p>
+        </div>
+
+        <a href="/" class="back-button">← Dashboard</a>
+    </header>
+
+    <main>
+        <section class="page-heading">
+            <div>
+                <h2>Reports & Analytics</h2>
+                <p>Monitor road damage predictions and system performance.</p>
+            </div>
+
+            <div class="export-buttons">
+                <button id="csvBtn" class="btn btn-secondary">
+                    Export CSV
+                </button>
+
+                <button id="pdfBtn" class="btn btn-primary">
+                    Export PDF
+                </button>
+            </div>
+        </section>
+
+        <section class="filter-panel">
+            <div class="filter-group">
+                <label for="startDate">Start date</label>
+                <input type="date" id="startDate">
+            </div>
+
+            <div class="filter-group">
+                <label for="endDate">End date</label>
+                <input type="date" id="endDate">
+            </div>
+
+            <div class="filter-group">
+                <label for="locationFilter">Location</label>
+                <input type="text" id="locationFilter"
+                       placeholder="Enter location">
+            </div>
+
+            <button id="applyFilters" class="btn btn-primary">
+                Apply Filters
+            </button>
+
+            <button id="resetFilters" class="btn btn-secondary">
+                Reset
+            </button>
+        </section>
+
+        <div id="errorMessage" class="error-message" hidden></div>
+        <div id="loadingMessage" class="loading-message">
+            Loading analytics...
+        </div>
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <span class="stat-label">Total Images</span>
+                <h3 id="totalImages">--</h3>
+                <p>Images processed</p>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-label">Images With Damage</span>
+                <h3 id="damagedImages">--</h3>
+                <p>Images containing detections</p>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-label">No Damage Images</span>
+                <h3 id="noDamageImages">--</h3>
+                <p>Images with zero detections</p>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-label">Total Detections</span>
+                <h3 id="totalDetections">--</h3>
+                <p>Detected damage objects</p>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-label">Average Confidence</span>
+                <h3 id="averageConfidence">--</h3>
+                <p>Across actual detections</p>
+            </article>
+
+        </section>
+
+        <section class="charts-grid">
+
+            <article class="chart-card">
+                <h3>Damage by Class</h3>
+                <p>Number of detected objects in each class</p>
+                <div class="chart-container">
+                    <canvas id="damageClassChart"></canvas>
+                </div>
+            </article>
+
+            <article class="chart-card">
+                <h3>Image Status</h3>
+                <p>Images with damage compared with images without damage</p>
+                <div class="chart-container">
+                    <canvas id="imageStatusChart"></canvas>
+                </div>
+            </article>
+
+            <article class="chart-card">
+                <h3>Daily Prediction Trend</h3>
+                <p>Number of images processed each day</p>
+                <div class="chart-container">
+                    <canvas id="dailyTrendChart"></canvas>
+                </div>
+            </article>
+
+            <article class="chart-card">
+                <h3>Location-wise Reports</h3>
+                <p>Prediction records grouped by location</p>
+                <div class="chart-container">
+                    <canvas id="locationChart"></canvas>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="report-section">
+            <div class="section-heading">
+                <div>
+                    <h3>Prediction History</h3>
+                    <p>Review individual road damage prediction records.</p>
+                </div>
+                <span id="recordCount">0 records</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Damage Type</th>
+                            <th>Confidence</th>
+                            <th>Location</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportsTableBody">
+                        <tr>
+                            <td colspan="6" class="empty-cell">
+                                Loading reports...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>RoadGuard AI | AI-Based Road Damage Detection System</p>
+    </footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+
+</body>
+</html>
