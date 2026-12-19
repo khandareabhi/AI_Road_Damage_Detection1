@@ -1,6 +1,8 @@
+
 Flask
 flask-cors
 python-dotenv
 pymongo
 ultralytics
-opencv-python
+opencv-python-headless
+gunicorn
